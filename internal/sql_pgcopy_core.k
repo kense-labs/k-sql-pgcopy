@@ -1,4 +1,4 @@
-namespace core;
+namespace sql_pgcopy_core;
 
 import std;
 

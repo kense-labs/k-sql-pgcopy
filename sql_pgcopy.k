@@ -1,7 +1,7 @@
 namespace sql_pgcopy;
 
 import std;
-import .internal.core;
+import .internal.sql_pgcopy_core;
 
 struct CopyReport {
     ok:         bool = false,
@@ -34,11 +34,11 @@ fn copy_rows(payload: const u8[:], expected_cols: i64) -> CopyReport {
                 if line.len == 2 && line[0] == 92 && line[1] == 46 {
                     break;
                 }
-                let cols = core::count_tabs(line) + 1;
+                let cols = sql_pgcopy_core::count_tabs(line) + 1;
                 if cols != expected_cols {
                     return CopyReport { ok: false, rc: 2, rows: 0, null_cells: 0 };
                 }
-                nulls += core::count_null_markers(line);
+                nulls += sql_pgcopy_core::count_null_markers(line);
                 rows += 1;
             }
             start = i + 1;
