@@ -10,14 +10,14 @@ struct CopyReport {
     null_cells: i64  = 0,
 }
 
-fn pgcopy_diagnostic(rc: i64) -> const u8[:] {
+inline fn pgcopy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid expected column count"; }
     if rc == 2 { return "column count mismatch in COPY row"; }
     return "empty COPY stream";
 }
 
-fn copy_rows(payload: const u8[:], expected_cols: i64) -> CopyReport {
+inline fn copy_rows(payload: const u8[:], expected_cols: i64) -> CopyReport {
     if expected_cols <= 0 || expected_cols > 64 {
         return CopyReport { ok: false, rc: 1, rows: 0, null_cells: 0 };
     }
